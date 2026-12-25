@@ -7,11 +7,11 @@
 <title>學生議會表決系統｜國立臺灣師範大學附屬高級中學學生議會</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@400;700;900&display=swap">
 <style>
 :root{
   --ink:#0E1726; --muted:#556178; --line:#DDE3EC; --soft:#EEF1F6; --bg:#F4F6FA; --field:#C8D1DE;
-  --yes:#347A52; --no:#BD5249; --abs:#A37800; --none:#0E1726; --away:#B4BCC9;
+  --serif:'Noto Serif TC','Songti TC','SimSun','PMingLiU',serif; --yes:#347A52; --no:#BD5249; --abs:#A37800; --none:#0E1726; --away:#B4BCC9;
   --brand:#1D4ED8; --tie:#6D28D9; --ok-bg:#DCFCE7; --ok-ink:#166534;
 }
 *{box-sizing:border-box}
@@ -31,52 +31,60 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .wrap{max-width:1360px;margin:0 auto;padding:0 24px}
 .clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--field);background:#fff;color:var(--ink);font-size:16px;text-decoration:none}
-.btn.sm{min-height:40px;padding:0 14px;font-size:14px;border-radius:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:1px solid var(--field);background:#fff;color:var(--ink);font-size:16px;text-decoration:none}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px;}
 .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
 .btn.danger{background:var(--no);border-color:var(--no);color:#fff;font-weight:700}
-.btn.big{min-height:56px;font-size:17px;border-radius:14px}
+.btn.big{min-height:56px;font-size:17px;}
 .field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
-.field input,.field select{min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--field);font-size:16px;font-weight:400;background:#fff;color:var(--ink);width:100%}
+.field input,.field select{min-height:48px;padding:0 14px;border:1px solid var(--field);font-size:16px;font-weight:400;background:#fff;color:var(--ink);width:100%}
 .field .hint{font-size:13px;font-weight:400;color:var(--muted)}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
-.chip{display:inline-block;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--soft);white-space:nowrap}
-.chip.dark{background:var(--ink);color:#fff;font-weight:700}
-.chip.live{background:#DBE6FE;color:#1E3A8A;font-weight:700}
+.logo{height:30px;width:30px;box-sizing:content-box;padding:3px;background:#fff;flex:none;display:block}
+.logo-w{height:36px;width:36px;flex:none;display:block}
+.s-logo{height:36px;width:36px;flex:none;display:block;align-self:center}
+.card{background:#fff;border:1px solid var(--line);padding:20px}
+.chip{display:inline-block;font-size:13px;padding:4px 10px;border:1px solid var(--line);background:var(--soft);white-space:nowrap}
+.chip.dark{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.chip.live{background:#DBE6FE;border-color:#DBE6FE;color:#1E3A8A;font-weight:700}
+.chips{display:flex;flex-wrap:nowrap}
+.chips .chip+.chip{margin-left:-1px}
+.btns{gap:0}
+.btns>.btn+.btn{margin-left:-1px}
 .err{color:var(--no);font-size:14px;min-height:1.4em}
-.ok-pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ok-ink);background:var(--ok-bg);padding:6px 12px;border-radius:999px}
+.ok-pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ok-ink);background:var(--ok-bg);padding:6px 12px;}
 .topbar{background:var(--ink);color:#F2F5FA}
 .topbar .btn{background:transparent;color:#F2F5FA;border-color:#4A5D7E;min-height:44px}
 .topbar .btn.light{background:#F2F5FA;color:var(--ink);border-color:#F2F5FA;font-weight:700}
-.seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--field);background:#fff;color:var(--ink);font-size:15px}
+.seg{display:flex;gap:0;flex-wrap:wrap}
+.seg button+button{margin-left:-1px}
+.seg button[aria-pressed="true"]{position:relative;z-index:1}
+.seg button{min-height:44px;padding:0 14px;border:1px solid var(--field);background:#fff;color:var(--ink);font-size:15px}
 .seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .notice{max-width:560px;margin:15vh auto;padding:24px;line-height:1.7}
 
 /* ── 議員手機 ── */
 .v-wrap{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
 .v-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;gap:12px}
-.v-title{font-size:17px;font-weight:900}
+.v-title{font-family:var(--serif);font-size:17px;font-weight:900}
 .v-me{font-size:13px;color:#A9B6CC}
 .v-status{padding:10px 20px;font-size:14px;display:flex;align-items:center;gap:6px;background:#DBE6FE;color:#1E3A8A}
 .v-status.warn{background:#FFEDD5;color:#7C2D12}
 .v-main{flex:1;display:flex;flex-direction:column;padding:20px;gap:18px}
 .v-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:24px}
 .v-q{font-size:22px;font-weight:900;line-height:1.4;word-break:break-word}
-.v-timer{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.v-timer{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;border:1px solid var(--line)}
 .v-timer .num{font-size:34px;font-weight:800}
 .v-opts{display:flex;flex-direction:column;gap:12px}
-.v-opt{min-height:76px;border-radius:16px;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:var(--c);border:2px solid var(--c)}
+.v-opt{min-height:76px;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:var(--c);border:2px solid var(--c)}
 .v-opt svg{display:none}
 .v-opt[aria-pressed="true"]{background:var(--c);color:#fff}
 .v-opt[aria-pressed="true"] svg{display:block}
 .v-opt:disabled{opacity:1}
 .v-opt:disabled:not([aria-pressed="true"]){opacity:.35}
-.v-confirm{min-height:60px;border-radius:16px;font-size:20px}
+.v-confirm{min-height:60px;font-size:20px}
 .v-hint{font-size:15px;line-height:1.6;text-align:center}
 .v-foot{margin-top:auto;display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
-.v-login{max-width:440px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:32px 24px}
-.v-login h1{font-size:30px;font-weight:900}
+.v-login{max-width:440px;margin:0 auto;min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;gap:28px;padding:32px 24px}
 
 /* ── 秘書處 ── */
 .a-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
@@ -85,17 +93,18 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .a-main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .a-side h2,.a-main h2{font-size:18px;font-weight:700}
 .m-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--soft)}
-.m-dot{width:8px;height:8px;border-radius:4px;background:var(--away);flex:none}
+.m-dot{border-radius:50%;width:8px;height:8px;background:var(--away);flex:none}
 .m-dot.on{background:var(--brand)}
-.m-dist{font-size:15px;font-weight:700;min-width:76px}
+.m-dist{font-size:15px;font-weight:700;min-width:56px}
 .m-name{font-size:14px;color:var(--muted);flex:1;min-width:0}
 .m-online{font-size:12px;color:var(--ok-ink)}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media (max-width:640px){.form-grid{grid-template-columns:minmax(0,1fr)}}
-.tallies{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-.tally{padding:14px 16px;border-radius:12px;background:var(--bg);display:flex;flex-direction:column;gap:4px}
+.tallies{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--line);background:#fff}
+.tally{padding:14px 16px;background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.tally:first-child{border-left:0}
 .tally .num{font-size:32px;font-weight:800}
-.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.sw{display:inline-block;width:10px;height:10px;margin-right:6px}
 .table-box{overflow-x:auto}
 table{width:100%;min-width:680px;border-collapse:collapse;font-size:14px}
 th{text-align:left;color:var(--muted);font-weight:500;font-size:13px;padding:8px 10px;white-space:nowrap}
@@ -103,32 +112,48 @@ td{padding:10px;border-top:1px solid var(--soft);vertical-align:top;white-space:
 td.wide{white-space:normal;min-width:280px}
 
 /* ── 投影大螢幕 ── */
-.s-wrap{--u:min(1vw,1.778vh);height:100vh;overflow:hidden;background:#fff;display:flex;flex-direction:column;gap:calc(var(--u)*1.5);padding:calc(var(--u)*2) calc(var(--u)*3)}
-.s-head{display:flex;justify-content:space-between;align-items:flex-start;gap:calc(var(--u)*2)}
-.s-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*.6)}
-.s-meta{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.6);font-size:calc(var(--u)*1)}
-.s-meta .org{color:var(--muted);letter-spacing:.04em;margin-right:calc(var(--u)*.4)}
-.s-meta .chip{font-size:calc(var(--u)*.95);padding:calc(var(--u)*.25) calc(var(--u)*.75)}
-.s-title{font-size:calc(var(--u)*2);font-weight:900;line-height:1.35;word-break:break-word}
-.s-timer{flex:none;display:flex;align-items:baseline;gap:calc(var(--u)*.7);padding:calc(var(--u)*.6) calc(var(--u)*1.4);border-radius:14px;background:var(--bg);border:1px solid var(--line)}
-.s-timer span:first-child{font-size:calc(var(--u)*1);color:var(--muted)}
-.s-timer .num{font-size:calc(var(--u)*3.5);font-weight:800;line-height:1}
-.s-result{flex:none;display:flex;flex-direction:column;gap:2px;padding:calc(var(--u)*.75) calc(var(--u)*1.5);border-radius:14px;color:#fff;font-size:calc(var(--u)*.95)}
-.s-result b{font-size:calc(var(--u)*2.5);font-weight:900;line-height:1.15}
+.s-wrap{--u:min(1vw,1.778vh);--serif:'Noto Serif TC','Songti TC','PMingLiU',serif;height:100vh;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.s-bar{flex:none;background:var(--ink);color:#F2F5FA;display:flex;align-items:center;gap:14px;min-height:68px;padding:12px calc(var(--u)*3)}
+.s-org{flex:1;min-width:0;display:flex;align-items:baseline;gap:14px;white-space:nowrap;overflow:hidden}
+.s-org .o{font-family:var(--serif);font-size:20px;font-weight:900}
+.s-org .m{font-size:15px;color:#A9B6CC}
+.s-end{flex:none;min-height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid rgba(255,255,255,.5);font-size:15px;letter-spacing:.3em;font-weight:500}
+.s-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.2);padding:calc(var(--u)*1.5) calc(var(--u)*3) calc(var(--u)*1.2)}
+.s-lab{font-size:calc(var(--u)*1);color:var(--muted);margin-bottom:calc(var(--u)*.3)}
+.s-title{font-family:var(--serif);font-size:calc(var(--u)*2.8);font-weight:900;line-height:1.3;word-break:break-word}
+.s-facts{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.s-fact{padding:calc(var(--u)*.8) calc(var(--u)*1.2);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:calc(var(--u)*.3);min-width:0}
+.s-fact:first-child{border-left:0;padding-left:0}
+.s-fact:last-child{align-items:flex-end;text-align:right;padding-right:0}
+.s-fact .l{font-size:calc(var(--u)*.95);color:var(--muted)}
+.s-fact .v{font-size:calc(var(--u)*1.7);font-weight:700;line-height:1.3}
+.s-fact .s{font-size:calc(var(--u)*.95);color:var(--muted);line-height:1.4}
+.s-fact .r{font-size:calc(var(--u)*3.2);font-weight:900;line-height:1.05}
 .s-body{flex:1;min-height:0;display:flex;flex-direction:column}
-.s-grid{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:calc(var(--u)*var(--g,1))}
-.s-tile{min-height:0;min-width:0;overflow:hidden;border-radius:calc(var(--u)*.8);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.25);text-align:center;padding:calc(var(--u)*.4)}
-.s-tile .d{font-size:calc(var(--u)*var(--df,1.05));color:var(--muted);white-space:nowrap}
+.s-grid{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.s-tile{min-height:0;min-width:0;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:calc(var(--u)*.3)}
 .s-tile .n{font-size:calc(var(--u)*var(--nf,2.5));font-weight:900;line-height:1.2;white-space:nowrap}
-.s-anon{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.8);border-radius:16px;background:var(--bg)}
-.s-anon b{font-size:calc(var(--u)*2.5);font-weight:900}
+.v-elect{display:flex;flex-direction:column;gap:14px}
+.s-bars{flex:1;min-height:0;display:grid;grid-auto-flow:column;column-gap:calc(var(--u)*3);padding:calc(var(--u)*.8) calc(var(--u)*1.2);border:1px solid var(--line);background:#fff}
+.s-brow{min-height:0;display:flex;align-items:center;gap:calc(var(--u)*1);font-size:calc(var(--u)*var(--bf,1.6))}
+.s-brow .rk{width:2em;text-align:right;color:var(--muted)}
+.s-brow .cn{min-width:5.5em;font-weight:900}
+.s-brow .trk{flex:1;height:68%;background:var(--soft)}
+.s-brow .trk i{display:block;height:100%}
+.s-brow .vv{min-width:2.2em;text-align:right;font-weight:800}
+.s-brow .tg{min-width:3em;font-weight:700}
+.s-anon{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.8);border:1px solid var(--line);background:#fff}
+.s-anon b{font-family:var(--serif);font-size:calc(var(--u)*2.8);font-weight:900}
 .s-anon span{font-size:calc(var(--u)*1.25);color:var(--muted)}
-.s-foot{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*1.5);padding-top:calc(var(--u)*1.1);border-top:1px solid var(--line)}
-.s-tallies{display:flex;align-items:center;gap:calc(var(--u)*2);flex-wrap:wrap}
-.s-t{display:flex;align-items:center;gap:calc(var(--u)*.6);font-size:calc(var(--u)*1.4);font-weight:700}
-.s-t i{width:calc(var(--u)*1);height:calc(var(--u)*1);border-radius:4px;display:inline-block}
-.s-t .num{font-size:calc(var(--u)*1.9);font-weight:800}
-.s-sum{font-size:calc(var(--u)*1.25);color:var(--muted)}
+.s-foot{flex:none;display:flex;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.s-fc{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*.8);padding:calc(var(--u)*.7) calc(var(--u)*1.2);border-left:1px solid var(--line)}
+.s-fc:first-child{border-left:0;padding-left:0}
+.s-fc.sum{flex:1.3;justify-content:flex-end;gap:calc(var(--u)*1.4);padding-right:0;color:var(--muted);font-size:calc(var(--u)*1.25)}
+.s-fc.note{flex:2;justify-content:flex-start;color:var(--muted);font-size:calc(var(--u)*1.25)}
+.s-fc .lb{display:flex;align-items:center;gap:calc(var(--u)*.6);font-size:calc(var(--u)*1.4);font-weight:700}
+.s-fc .lb i{width:calc(var(--u)*1);height:calc(var(--u)*1);display:inline-block;box-sizing:border-box}
+.s-fc .num{font-size:calc(var(--u)*2.6);font-weight:800;line-height:1}
+.s-sum b{color:var(--ink)}
 .s-sum b{color:var(--ink)}
 </style>
 </head>
@@ -146,6 +171,7 @@ const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
 };
+const LOGO_W = 'data:image/png;base64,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';
 const COLORS = { yes: 'var(--yes)', no: 'var(--no)', abs: 'var(--abs)', none: 'var(--none)', away: 'var(--away)' };
 const TONE = { pass: 'var(--yes)', fail: 'var(--no)', tie: 'var(--tie)' };
 const RULES = ['簡單多數決', '出席過半數', '出席三分之二', '全體過半數', '全體三分之二'];
@@ -221,7 +247,7 @@ function Voter() {
   app.innerHTML = `
     <div class="v-wrap">
       <header class="topbar"><div class="v-bar">
-        <div><div class="v-title">議會表決</div><div class="v-me" id="me">載入中…</div></div>
+        <div class="row" style="gap:12px;flex-wrap:nowrap"><img class="logo-w" src="${LOGO_W}" alt="學生議會標誌"><div><div class="v-title">學生議會表決系統</div><div class="v-me" id="me">載入中…</div></div></div>
         <button class="btn" id="logout">登出</button>
       </div></header>
       <div class="v-status" id="status">連線中…</div>
@@ -253,24 +279,25 @@ function Voter() {
       if (mode === 'wait') {
         main.innerHTML = `<div class="v-empty"><h2 style="font-size:20px">目前沒有進行中的表決</h2><p class="muted" style="line-height:1.6">秘書處開始表決後，此頁會自動顯示投票按鈕。</p></div>`;
       } else if (mode === 'inelig') {
-        main.innerHTML = `${head(v)}<div class="v-empty"><h2 style="font-size:18px">表決開始時你尚未簽到</h2><p class="muted" style="line-height:1.6">本次表決無法投票，如有疑問請洽秘書處。</p></div>`;
+        main.innerHTML = `${head(v)}<div class="v-empty"><h2 style="font-size:18px">你目前未簽到</h2><p class="muted" style="line-height:1.6">表決截止前完成簽到即可投票，請洽秘書處。</p></div>`;
       } else if (mode === 'closed') {
-        main.innerHTML = `${head(v)}<h2 style="font-size:26px;font-weight:900">表決已截止</h2>
+        main.innerHTML = `${head(v)}<h2 style="font-size:26px;font-weight:900">${v.kind === '選舉案' ? '選舉已截止' : '表決已截止'}</h2>
           <div class="v-timer"><span class="muted">你的投票</span><span id="mine" style="font-size:24px;font-weight:900"></span></div>
           <p class="muted" style="line-height:1.6">表決結果以投影畫面及主席宣告為準。</p>`;
+      } else if (v.kind === '選舉案') {
+        buildElect(v);
       } else {
         const L = labelsFor(v.kind);
         main.innerHTML = `${head(v)}
           <div class="v-timer"><span class="muted">剩餘時間</span><span class="num" id="left">--:--</span></div>
           <div class="v-opts">${keysFor(v.kind).map(k => `<button class="v-opt" data-k="${k}" style="--c:${COLORS[k]}" aria-pressed="false">${CHECK}${L[k]}</button>`).join('')}</div>
-          <button class="btn primary v-confirm" id="confirm" disabled>確認送出</button>
           <p class="v-hint" id="hint" role="status"></p>
           <div class="v-foot"><span>門檻：${esc(v.rule)}</span><span class="num" id="cnt"></span></div>`;
         main.querySelectorAll('.v-opt').forEach(b => b.onclick = () => {
-          if (sending) return;
-          selected = b.dataset.k; hintErr = ''; update();
+          if (sending || data.vote.status !== 'voting' || leftSec(data.vote.endsAt) === 0) return;
+          selected = b.dataset.k; hintErr = '';
+          submit();                      // 點選即送出，無須再按確認
         });
-        $('#confirm').onclick = submit;
         let wasEnded = false;
         const tick = () => {
           const s = leftSec(data.vote.endsAt);
@@ -286,9 +313,51 @@ function Voter() {
     update();
   }
 
+  /* 選舉案：以下拉選單選擇議員（班級＋姓名），最多「應選名額」位，送出後不得更改 */
+  function buildElect(v) {
+    const picks = Array.from({ length: v.seats }, (_, i) => `
+      <label class="field">${v.seats > 1 ? `第 ${i + 1} 位` : '投票對象'}
+        <select class="v-pick"><option value="">請選擇議員</option>${v.candidates.map(c => `<option value="${esc(c.account)}">${esc(c.cls)}　${esc(c.name)}</option>`).join('')}</select>
+      </label>`).join('');
+    main.innerHTML = `${head(v)}
+      <div class="v-timer"><span class="muted">剩餘時間</span><span class="num" id="left">--:--</span></div>
+      <div class="v-elect">${picks}</div>
+      <button class="btn primary big" id="esend" type="button">確認送出</button>
+      <p class="v-hint" id="hint" role="status"></p>
+      <div class="v-foot"><span>應選 ${v.seats} 名</span><span class="num" id="cnt"></span></div>`;
+    $('#esend').onclick = submitElect;
+    main.querySelectorAll('.v-pick').forEach(sel => sel.onchange = () => { hintErr = ''; update(); });
+    let wasEnded = false;
+    const tick = () => {
+      const t = leftSec(data.vote.endsAt);
+      const el = $('#left');
+      if (!el) return;
+      el.textContent = fmt(t);
+      el.style.color = t <= 10 ? 'var(--no)' : '';
+      if ((t === 0) !== wasEnded) { wasEnded = t === 0; update(); }
+    };
+    tickers.add(tick); tick();
+  }
+
+  async function submitElect() {
+    const v = data.vote;
+    if (sending || confirmed()) return;
+    const picks = Array.from(main.querySelectorAll('.v-pick')).map(x => x.value).filter(Boolean);
+    if (!picks.length) { hintErr = '請至少選擇一位議員'; return update(); }
+    if (new Set(picks).size !== picks.length) { hintErr = '不可重複選擇同一位議員'; return update(); }
+    sending = true; hintErr = ''; update();
+    try {
+      const r = await api('vote', { token, choices: picks });
+      if (r.relogin) { store.set('vote_token', null); return route(); }
+      if (r.myChoice) { v.myChoice = r.myChoice; store.set('vote_choice_' + v.id, 'done'); }
+      if (!r.ok) hintErr = r.error;
+    } catch (e) { hintErr = '網路連線失敗，請再按一次「確認送出」'; }
+    sending = false; update();
+  }
+
   function head(v) {
     return `<div style="display:flex;flex-direction:column;gap:8px">
-      <div class="row" style="gap:6px"><span class="chip dark">${v.named ? '記名表決' : '不記名表決'}</span><span class="chip">${esc(v.kind)}</span>${v.billId ? `<span class="chip num">${esc(v.billId)}</span>` : ''}</div>
+      <div class="chips"><span class="chip dark">${v.named ? '記名表決' : '不記名表決'}</span><span class="chip">${esc(v.kind)}</span>${v.billId ? `<span class="chip num">${esc(v.billId)}</span>` : ''}</div>
       <h2 class="v-q">${esc(v.title)}</h2></div>`;
   }
 
@@ -302,33 +371,50 @@ function Voter() {
   function update() {
     const v = data.vote;
     if (!v) return;
+    const E = v.kind === '選舉案';
     const L = labelsFor(v.kind);
     const done = confirmed();
     const ended = v.status !== 'voting' || leftSec(v.endsAt) === 0;
-    const shown = ended ? (done || selected) : (selected || done);
-    const changed = !!selected && selected !== done;
-    main.querySelectorAll('.v-opt').forEach(b => {
-      b.setAttribute('aria-pressed', String(b.dataset.k === shown));
-      b.disabled = sending || ended;
-    });
-    const cf = $('#confirm');
-    if (cf) {
-      cf.disabled = !changed || sending || ended;
-      cf.textContent = sending ? '送出中…' : changed ? (done ? `更改為「${L[selected]}」` : `確認送出「${L[selected]}」`) : (done ? '已送出' : '確認送出');
-    }
-    const hint = $('#hint');
-    if (hint) {
-      hint.style.color = hintErr ? 'var(--no)' : '';
-      hint.textContent = hintErr
-        || (ended ? (done ? `表決時間已到。你的投票：${L[done]}。` : '表決時間已到。')
-          : changed ? (done ? `你想改為「${L[selected]}」，請按「更改為「${L[selected]}」」。` : `你選擇了「${L[selected]}」，請按「確認送出」。`)
-          : done ? `已送出：${L[done]}。截止前可重新選擇並更改，以最後一次送出為準。`
-          : '請選擇一個選項，再按「確認送出」。截止前仍可更改。');
+    if (E) {
+      const choice = Array.isArray(v.myChoice) ? v.myChoice : null;
+      main.querySelectorAll('.v-pick').forEach((sel, i) => {
+        if (choice) sel.value = choice[i] || '';
+        sel.disabled = !!done || sending || ended;
+      });
+      const btn = $('#esend');
+      if (btn) { btn.classList.toggle('hidden', !!done); btn.disabled = sending || ended; btn.textContent = sending ? '送出中…' : '確認送出'; }
+      const hint = $('#hint');
+      if (hint) {
+        hint.style.color = hintErr ? 'var(--no)' : '';
+        hint.textContent = hintErr
+          || (ended ? (done ? '選舉時間已到。你已完成投票。' : '選舉時間已到。')
+            : sending ? '送出中…'
+            : done ? '你已完成投票，送出後不得更改。'
+            : `請以下拉選單選擇欲投對象（最多 ${v.seats} 位），送出後不得更改。`);
+      }
+    } else {
+      const shown = ended ? (done || selected) : (selected || done);
+      main.querySelectorAll('.v-opt').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.k === shown));
+        b.disabled = sending || ended;
+      });
+      const hint = $('#hint');
+      if (hint) {
+        hint.style.color = hintErr ? 'var(--no)' : '';
+        hint.textContent = hintErr
+          || (ended ? (done ? `表決時間已到。你的投票：${L[done]}。` : '表決時間已到。')
+            : sending ? '送出中…'
+            : done ? `已投：${L[done]}。截止前點選其他選項即可更改，以最後一次為準。`
+            : '點選選項即送出投票，截止前可更改。');
+      }
     }
     const cnt = $('#cnt');
     if (cnt) cnt.textContent = `已投 ${v.voted} / 出席 ${v.eligibleCount}`;
     const mine = $('#mine');
-    if (mine) { mine.textContent = done ? L[done] : '未投票'; mine.style.color = done ? COLORS[done] : 'var(--muted)'; }
+    if (mine) {
+      mine.textContent = !done ? '未投票' : (E ? '已投票' : L[done]);
+      mine.style.color = !done ? 'var(--muted)' : (E ? 'var(--ink)' : COLORS[done]);
+    }
   }
 
   async function submit() {
@@ -339,9 +425,9 @@ function Voter() {
       const r = await api('vote', { token, choice: selected });
       if (r.relogin) { store.set('vote_token', null); return route(); }
       if (r.myChoice) { v.myChoice = r.myChoice; store.set('vote_choice_' + v.id, r.myChoice); }
-      if (!r.ok) hintErr = r.error; else selected = null;
-    } catch (e) { hintErr = '網路連線失敗，請再按一次「確認送出」'; }
-    sending = false; update();
+      if (!r.ok) hintErr = r.error;
+    } catch (e) { hintErr = '網路連線失敗，請再點選一次'; }
+    selected = null; sending = false; update();
   }
 
   poll(async () => {
@@ -355,11 +441,8 @@ function Voter() {
 
 function VoterLogin() {
   $('#app').innerHTML = `
+    <header class="topbar"><div class="v-bar" style="max-width:440px;margin:0 auto;justify-content:flex-start;padding:12px 24px"><div class="row" style="gap:12px;flex-wrap:nowrap"><img class="logo-w" src="${LOGO_W}" alt="學生議會標誌"><div><div class="v-title">學生議會表決系統</div></div></div></div></header>
     <div class="v-login">
-      <div style="display:flex;flex-direction:column;gap:6px">
-        <span class="muted" style="font-size:14px">國立臺灣師範大學附屬高級中學學生議會</span>
-        <h1>學生議會表決系統</h1>
-      </div>
       <form id="f" style="display:flex;flex-direction:column;gap:16px">
         <label class="field">帳號<input name="account" autocomplete="username" autocapitalize="none" required></label>
         <label class="field">密碼<input name="password" type="password" autocomplete="current-password" required></label>
@@ -388,11 +471,14 @@ function Admin() {
   const app = $('#app');
   app.innerHTML = `
     <header class="topbar"><div class="wrap a-bar">
-      <div class="row" style="gap:14px;align-items:baseline">
-        <span style="font-size:20px;font-weight:900">學生議會表決系統</span>
-        <span style="font-size:15px;color:#A9B6CC">秘書處控制台 · <span id="meeting"></span></span>
+      <div class="row" style="gap:14px;align-items:center;flex-wrap:nowrap">
+        <img class="logo-w" src="${LOGO_W}" alt="學生議會標誌">
+        <div class="row" style="gap:14px;align-items:baseline">
+          <span style="font-family:var(--serif);font-size:20px;font-weight:900">學生議會表決系統</span>
+          <span style="font-size:15px;color:#A9B6CC">秘書處控制台 · <span id="meeting"></span></span>
+        </div>
       </div>
-      <div class="row">
+      <div class="row btns">
         <a class="btn light" href="#/screen" target="_blank" rel="noopener">開啟投影畫面</a>
         <button class="btn" id="out">登出</button>
       </div>
@@ -400,9 +486,9 @@ function Admin() {
     <div class="wrap a-grid">
       <aside class="card a-side">
         <div class="row between"><h2>出席簽到</h2><span class="num" style="font-size:26px;font-weight:800" id="pc"></span></div>
-        <p class="muted small">議員以帳號登入即自動簽到。中途離席或補簽，在此手動調整。表決開始後的變動，從下一次表決起生效。</p>
+        <p class="muted small">議員以帳號登入即自動簽到。中途離席或補簽，在此手動調整。表決進行中才簽到或補簽的議員，截止前也能參與投票，出席人數會即時更新。</p>
         <div id="members" style="max-height:62vh;overflow-y:auto;padding-right:4px"></div>
-        <div class="row" style="padding-top:8px">
+        <div class="row btns" style="padding-top:8px">
           <button class="btn sm" id="reload">重新讀取名單</button>
           <button class="btn sm" id="reset">清除全部簽到（新會議）</button>
         </div>
@@ -411,9 +497,26 @@ function Admin() {
         <p class="err hidden" id="aerr" role="alert"></p>
         <section id="current"></section>
         <section class="card" style="display:flex;flex-direction:column;gap:14px">
+          <h2>預排議案</h2>
+          <div class="table-box"><table>
+            <thead><tr><th>議案編號</th><th>議案內容</th><th>方式</th><th>門檻</th><th>時限</th><th>操作</th></tr></thead>
+            <tbody id="queue"></tbody>
+          </table></div>
+          <form id="qf" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding-top:14px;border-top:1px solid var(--soft)">
+            <label class="field" style="width:120px">議案編號<input name="billId" placeholder="27-001"></label>
+            <label class="field" style="flex:1;min-width:220px">議案內容<input name="title" required maxlength="500"></label>
+            <label class="field" style="width:130px">案別<select name="kind"><option>一般議案</option><option>人事案</option><option>選舉案</option></select></label>
+            <label class="field" id="qseatsw" style="width:110px;display:none">應選名額<input name="seats" type="number" min="1" value="1"></label>
+            <label class="field" style="width:120px">方式<select name="named"><option value="1">記名</option><option value="0">不記名</option></select></label>
+            <label class="field" style="width:150px">可決門檻<select name="rule">${RULES.map(r => `<option>${r}</option>`).join('')}</select></label>
+            <label class="field" style="width:110px">時限<select name="seconds"><option value="30">30 秒</option><option value="60" selected>60 秒</option><option value="90">90 秒</option><option value="120">120 秒</option><option value="180">3 分</option></select></label>
+            <button class="btn primary" type="submit" style="min-height:48px">加入預排</button>
+          </form>
+        </section>
+        <section class="card" style="display:flex;flex-direction:column;gap:14px">
           <h2>表決紀錄</h2>
           <div class="table-box"><table>
-            <thead><tr><th>開始時間</th><th>議案</th><th>方式</th><th>門檻</th><th>出席</th><th>贊成／反對／棄權</th><th>未投</th><th>結果</th></tr></thead>
+            <thead><tr><th>開始時間</th><th>議案編號</th><th>議案內容</th><th>方式</th><th>門檻</th><th>出席</th><th>贊成／反對／棄權</th><th>未投</th><th>結果</th></tr></thead>
             <tbody id="hist"></tbody>
           </table></div>
         </section>
@@ -421,7 +524,7 @@ function Admin() {
     </div>`;
 
   let data = null, mode = '', dismissed = store.get('vote_dismissed');
-  const form = { billId: '', title: '', kind: '一般議案', named: true, rule: '簡單多數決', seconds: 60 };
+  const form = { billId: '', title: '', kind: '一般議案', named: true, rule: '簡單多數決', seconds: 60, seats: 1 };
   const cur = $('#current');
 
   const showErr = msg => { const e = $('#aerr'); e.textContent = msg || ''; e.classList.toggle('hidden', !msg); };
@@ -453,11 +556,47 @@ function Admin() {
     $('#members').querySelectorAll('button').forEach(b => b.onclick = () => act('setPresence', { account: b.dataset.acct, present: b.dataset.p === '1' }));
   }
 
+  let lastQ = '';
+  function renderQueue() {
+    const busy = !!(data.vote && data.vote.status === 'voting');
+    const q = data.queue || [];
+    const sig = JSON.stringify([q, busy]);
+    if (sig === lastQ) return;
+    lastQ = sig;
+    $('#queue').innerHTML = q.length ? q.map(x => `
+      <tr><td class="num">${esc(x.billId)}</td><td class="wide">${esc(x.title)}</td><td>${x.named ? '記名' : '不記名'} · ${esc(x.kind)}${x.seats ? `（應選 ${x.seats} 名）` : ''}</td><td>${esc(x.rule)}</td><td class="num">${x.seconds} 秒</td>
+      <td><div class="row btns" style="flex-wrap:nowrap">
+        <button class="btn sm primary" data-q="start" data-row="${x.row}" data-t="${esc(x.title)}" ${busy ? 'disabled title="表決進行中"' : ''}>開始表決</button>
+        <button class="btn sm" data-q="del" data-row="${x.row}" data-t="${esc(x.title)}">刪除</button>
+      </div></td></tr>`).join('')
+      : '<tr><td colspan="6" class="muted">尚無預排議案</td></tr>';
+    $('#queue').querySelectorAll('button').forEach(b => b.onclick = async () => {
+      if (b.dataset.q === 'del' && !confirm('確定刪除這筆預排議案？')) return;
+      b.disabled = true;
+      const r = await act(b.dataset.q === 'start' ? 'queueStart' : 'queueDel', { row: Number(b.dataset.row), title: b.dataset.t });
+      if (!r) { lastQ = ''; renderQueue(); }
+    });
+  }
+
+  $('#qf').kind.onchange = e => {
+    const E = e.target.value === '選舉案';
+    $('#qseatsw').style.display = E ? '' : 'none';
+    $('#qf').named.disabled = E; $('#qf').rule.disabled = E;
+    if (E) $('#qf').named.value = '0';
+  };
+
+  $('#qf').onsubmit = async e => {
+    e.preventDefault();
+    const f = e.target;
+    const r = await act('queueAdd', { billId: f.billId.value, title: f.title.value, kind: f.kind.value, named: f.named.value === '1', rule: f.rule.value, seconds: Number(f.seconds.value), seats: Number(f.seats.value) || 1 });
+    if (r) { f.billId.value = ''; f.title.value = ''; f.title.focus(); }
+  };
+
   function renderHistory() {
     $('#hist').innerHTML = data.history.length ? data.history.map(h => `
-      <tr><td class="num">${esc(h.start)}</td><td class="wide">${esc(h.billId)} ${esc(h.title)}</td><td>${esc(h.mode)} · ${esc(h.kind)}</td><td>${esc(h.rule)}</td>
+      <tr><td class="num">${esc(h.start)}</td><td class="num">${esc(h.billId)}</td><td class="wide">${esc(h.title)}</td><td>${esc(h.mode)} · ${esc(h.kind)}</td><td>${esc(h.rule)}</td>
       <td class="num">${esc(h.present)}</td><td class="num">${esc(h.yes)} / ${esc(h.no)} / ${esc(h.abs)}</td><td class="num">${esc(h.notVoted)}</td><td style="font-weight:700">${esc(h.result)}</td></tr>`).join('')
-      : '<tr><td colspan="8" class="muted">尚無紀錄</td></tr>';
+      : '<tr><td colspan="9" class="muted">尚無紀錄</td></tr>';
   }
 
   function renderCurrent() {
@@ -473,7 +612,7 @@ function Admin() {
       else if (m === 'voting') buildVoting(v);
       else buildClosed(v);
     }
-    if (m === 'form') $('#need').textContent = `目前出席 ${data.presentCount} 人，${needTextFor(form.rule, form.kind, data.presentCount, data.total)}`;
+    if (m === 'form') $('#need').textContent = `目前出席 ${data.presentCount} 人，${form.kind === '選舉案' ? `應選 ${form.seats} 名，得票最高者當選` : needTextFor(form.rule, form.kind, data.presentCount, data.total)}`;
     if (m === 'voting') fillTallies(v);
   }
 
@@ -495,11 +634,16 @@ function Admin() {
           </label>
         </div>
         <div class="row" style="gap:24px;align-items:flex-start">
-          <div class="field"><span>案別</span>${seg('kind', [['一般議案', '一般議案'], ['人事案', '人事案']])}</div>
+          <div class="field"><span>案別</span>${seg('kind', [['一般議案', '一般議案'], ['人事案', '人事案'], ['選舉案', '選舉案']])}</div>
+          ${form.kind === '選舉案' ? `
+          <div class="field"><span>表決方式</span><span class="muted" style="min-height:48px;display:flex;align-items:center">不記名（選舉案固定）</span></div>
+          <label class="field">應選名額
+            <input name="seats" type="number" min="1" max="${data.total}" value="${form.seats}" style="width:120px">
+          </label>` : `
           <div class="field"><span>表決方式</span>${seg('named', [[true, '記名'], [false, '不記名']])}</div>
           <label class="field">可決門檻（依主席宣告）
             <select name="rule">${RULES.map(r => `<option ${r === form.rule ? 'selected' : ''}>${r}</option>`).join('')}</select>
-          </label>
+          </label>`}
           <div class="field"><span>投票時限</span>${seg('seconds', [[30, '30 秒'], [60, '60 秒'], [90, '90 秒'], [120, '120 秒'], [180, '3 分']])}</div>
         </div>
         <div class="row between" style="padding-top:16px;border-top:1px solid var(--soft)">
@@ -510,9 +654,11 @@ function Admin() {
     const f = $('#sf');
     f.billId.oninput = e => form.billId = e.target.value;
     f.title.oninput = e => form.title = e.target.value;
-    f.rule.onchange = e => { form.rule = e.target.value; renderCurrent(); };
+    if (f.rule) f.rule.onchange = e => { form.rule = e.target.value; renderCurrent(); };
+    if (f.seats) f.seats.oninput = e => { form.seats = Math.max(1, Math.floor(Number(e.target.value) || 1)); renderCurrent(); };
     f.querySelectorAll('[data-seg]').forEach(group => group.querySelectorAll('button').forEach(b => b.onclick = () => {
       form[group.dataset.seg] = JSON.parse(b.dataset.v);
+      if (group.dataset.seg === 'kind') { form.named = form.kind !== '選舉案'; buildForm(); renderCurrent(); return; }
       group.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       renderCurrent();
     }));
@@ -526,7 +672,7 @@ function Admin() {
   }
 
   function chips(v) {
-    return `<div class="row" style="gap:8px">${v.status === 'voting' ? '<span class="chip live">投票中</span>' : ''}<span class="chip">${esc(v.kind)} · ${v.named ? '記名' : '不記名'} · ${esc(v.rule)}</span></div>`;
+    return `<div class="chips">${v.status === 'voting' ? '<span class="chip live">投票中</span>' : ''}<span class="chip">${esc(v.kind)} · ${v.named ? '記名' : '不記名'} · ${esc(v.rule)}</span></div>`;
   }
 
   function buildVoting(v) {
@@ -538,10 +684,10 @@ function Admin() {
             <h2 style="font-size:22px;line-height:1.4;word-break:break-word">${esc(v.billId)} ${esc(v.title)}</h2>
             <span class="muted small">${esc(v.needText)}</span>
           </div>
-          <div style="text-align:right"><div class="muted small">剩餘時間</div><div class="num" id="aleft" style="font-size:48px;font-weight:800;line-height:1">--:--</div></div>
+          <div style="text-align:right"><div class="muted small">剩餘時間</div><div class="num" id="aleft" style="font-size:40px;font-weight:800;line-height:1">--:--</div></div>
         </div>
         <div class="tallies" id="atal"></div>
-        <div class="row" style="justify-content:flex-end">
+        <div class="row btns" style="justify-content:flex-end">
           <button class="btn" id="ext">延長 30 秒</button>
           <button class="btn danger" id="stop">立即截止</button>
         </div>
@@ -559,15 +705,35 @@ function Admin() {
   }
 
   function fillTallies(v) {
-    const L = labelsFor(v.kind), t = v.tallies;
-    $('#atal').innerHTML = keysFor(v.kind).map(k => `
-      <div class="tally"><span class="muted small"><i class="sw" style="background:${COLORS[k]}"></i>${L[k]}</span><span class="num">${t[k]}</span></div>`).join('') +
-      `<div class="tally" style="background:#fff;border:1px dashed var(--field)"><span class="muted small">已投／出席</span><span class="num">${t.voted} / ${t.eligible}</span></div>`;
+    const t = v.tallies, box = $('#atal');
+    const prog = `<div class="tally"><span class="muted small">已投／出席</span><span class="num">${t.voted} / ${t.eligible}</span></div>`;
+    if (v.kind === '選舉案') {
+      if (t.ranking) {
+        box.className = 'table-box';
+        box.innerHTML = `<table><thead><tr><th>名次</th><th>班級</th><th>得票</th><th>結果</th></tr></thead><tbody>${
+          t.ranking.length ? t.ranking.map((x, i) => `<tr><td class="num">${i + 1}</td><td style="font-weight:700">${esc(x.cls)}</td><td class="num">${x.votes}</td><td style="font-weight:700">${x.status === 'elected' ? '當選' : x.status === 'tie' ? '同票' : ''}</td></tr>`).join('')
+            : '<tr><td colspan="4" class="muted">無人得票</td></tr>'}</tbody></table>
+          <div class="muted small" style="padding-top:10px">已投 ${t.voted} / 出席 ${t.eligible}　應選 ${v.seats} 名</div>`;
+      } else {
+        box.className = 'tallies';
+        box.innerHTML = prog + `<div class="tally"><span class="muted small">得票數</span><span class="num" style="font-size:18px;color:var(--muted)">截止後公布</span></div>`;
+      }
+      return;
+    }
+    box.className = 'tallies';
+    const L = labelsFor(v.kind);
+    box.innerHTML = keysFor(v.kind).map(k => `
+      <div class="tally"><span class="muted small"><i class="sw" style="background:${COLORS[k]}"></i>${L[k]}</span><span class="num"${t.hidden ? ' style="color:var(--muted)"' : ''}>${t.hidden ? '—' : t[k]}</span></div>`).join('') + prog;
   }
 
   function summaryText(v) {
     const L = labelsFor(v.kind), t = v.tallies;
-    let s = `${v.billId ? v.billId + ' ' : ''}${v.title}：${v.named ? '記名' : '不記名'}表決，出席 ${t.eligible} 人，${L.yes} ${t.yes} 票、${L.no} ${t.no} 票${v.kind === '人事案' ? '' : `、棄權 ${t.abs} 票`}，未投票 ${t.notVoted} 人；依${v.rule}，表決結果：${v.result.text}${v.result.tone === 'tie' ? '，由主席裁決' : ''}。`;
+    const bill = v.billId ? v.billId + ' ' : '';
+    if (v.kind === '選舉案') {
+      const board = t.ranking.length ? t.ranking.map(x => `${x.cls} ${x.votes} 票`).join('、') : '無人得票';
+      return `${bill}${v.title}：不記名選舉，應選 ${v.seats} 名，出席 ${t.eligible} 人，投票 ${t.voted} 人，未投票 ${t.notVoted} 人；得票：${board}；${v.result.list}。`;
+    }
+    let s = `${bill}${v.title}：${v.named ? '記名' : '不記名'}表決，出席 ${t.eligible} 人，${L.yes} ${t.yes} 票、${L.no} ${t.no} 票${v.kind === '人事案' ? '' : `、棄權 ${t.abs} 票`}，未投票 ${t.notVoted} 人；依${v.rule}，表決結果：${v.result.text}${v.result.tone === 'tie' ? '，由主席裁決' : ''}。`;
     if (v.named && v.tiles) {
       const g = {};
       v.tiles.forEach(x => { if (x.s !== 'away') (g[x.s] = g[x.s] || []).push(x.cls); });
@@ -589,7 +755,7 @@ function Admin() {
           <span class="ok-pill">${CHECK_SM}已寫入 Google Sheet</span>
         </div>
         <div class="tallies" id="atal"></div>
-        <div class="row" style="justify-content:flex-end">
+        <div class="row btns" style="justify-content:flex-end">
           <button class="btn" id="copy">複製結果文字（議事錄用）</button>
           <button class="btn primary" id="next">建立下一個表決</button>
         </div>
@@ -613,6 +779,7 @@ function Admin() {
     if (!r.ok) return showErr(r.error);
     data = r;
     renderMembers();
+    renderQueue();
     renderHistory();
     renderCurrent();
   }
@@ -622,11 +789,8 @@ function Admin() {
 
 function AdminLogin() {
   $('#app').innerHTML = `
+    <header class="topbar"><div class="v-bar" style="max-width:440px;margin:0 auto;justify-content:flex-start;padding:12px 24px"><div class="row" style="gap:12px;flex-wrap:nowrap"><img class="logo-w" src="${LOGO_W}" alt="學生議會標誌"><div><div class="v-title">學生議會表決系統</div><div class="v-me">秘書處登入</div></div></div></div></header>
     <div class="v-login">
-      <div style="display:flex;flex-direction:column;gap:6px">
-        <span class="muted" style="font-size:14px">學生議會表決系統</span>
-        <h1>秘書處登入</h1>
-      </div>
       <form id="f" style="display:flex;flex-direction:column;gap:16px">
         <label class="field">秘書處密碼<input name="password" type="password" autocomplete="current-password" required></label>
         <p class="err" id="err" role="alert"></p>
@@ -650,12 +814,17 @@ function Screen() {
   document.body.style.background = '#fff';
   $('#app').innerHTML = `
     <div class="s-wrap" id="sw" title="按 F 或雙擊切換全螢幕">
-      <header class="s-head">
-        <div class="s-info"><div class="s-meta" id="meta"></div><h1 class="s-title clamp2" id="title">連線中…</h1></div>
+      <header class="s-bar">
+        <img class="s-logo" src="${LOGO_W}" alt="學生議會標誌">
+        <div class="s-org"><span class="o">學生議會表決系統</span><span class="m" id="meeting"></span></div>
         <div id="corner"></div>
       </header>
-      <div class="s-body" id="body"></div>
-      <footer class="s-foot" id="foot"></footer>
+      <div class="s-main">
+        <div><div class="s-lab">表決事項</div><h1 class="s-title clamp2" id="title">連線中…</h1></div>
+        <section class="s-facts" id="facts"></section>
+        <div class="s-body" id="body"></div>
+        <footer class="s-foot" id="foot"></footer>
+      </div>
     </div>`;
   const toggleFs = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); };
   $('#sw').ondblclick = toggleFs;
@@ -671,48 +840,80 @@ function Screen() {
   };
   tickers.add(tick);
 
-  /* 依人數自動排版：20 席以內 5 欄，超過時固定 5 排、欄數增加（50 席 = 10 欄 × 5 排） */
+  /* 依人數自動排版：8 席以內 4 欄、20 席以內 5 欄，超過時固定 5 排、欄數增加（50 席 = 10 欄 × 5 排） */
   function tiles(list, colorOf) {
     const n = Math.max(1, list.length);
     const cols = n <= 8 ? 4 : n <= 20 ? 5 : Math.ceil(n / 5);
     const rows = Math.ceil(n / cols);
-    const gap = cols >= 8 ? 0.6 : 1;
-    const tileW = (94 - (cols - 1) * gap) / cols;   // 以 --u 為單位
-    const tileH = (37 - (rows - 1) * gap) / rows;
-    const nf = Math.min(3, tileW * 0.2, tileH * 0.45);
-    return `<div class="s-grid" style="grid-template-columns:repeat(${cols},minmax(0,1fr));--g:${gap};--nf:${nf.toFixed(2)}">${list.map(t => `
+    const tileW = 94 / cols;      // 以 --u 為單位
+    const tileH = 26 / rows;
+    const nf = Math.min(3.6, tileW * 0.2, tileH * 0.45);
+    return `<div class="s-grid" style="grid-template-columns:repeat(${cols},minmax(0,1fr));--nf:${nf.toFixed(2)}">${list.map(t => `
       <div class="s-tile"><span class="n" style="color:${colorOf(t)}">${esc(t.cls)}</span></div>`).join('')}</div>`;
+  }
+
+  function fact(l, v, sub) {
+    return `<div class="s-fact"><span class="l">${l}</span><span class="v">${v}</span>${sub ? `<span class="s">${sub}</span>` : ''}</div>`;
+  }
+  const square = k => `<i style="background:${COLORS[k]}"></i>`;
+
+  /* 選舉結果長條圖：僅列出有得票者，依得票多寡排序；超過 12 人改為雙欄 */
+  function bars(rank) {
+    const n = rank.length;
+    if (!n) return `<div class="s-anon"><b>無人得票</b></div>`;
+    const cols = n > 12 ? 2 : 1, rows = Math.ceil(n / cols);
+    const max = Math.max.apply(null, rank.map(x => x.votes));
+    const bf = Math.min(2.4, (26 / rows) * 0.42);
+    const col = st => st === 'elected' ? 'var(--yes)' : st === 'tie' ? 'var(--abs)' : 'var(--ink)';
+    return `<div class="s-bars" style="grid-template-rows:repeat(${rows},minmax(0,1fr));--bf:${bf.toFixed(2)}">${rank.map((x, i) => `
+      <div class="s-brow"><span class="rk">${i + 1}</span><span class="cn">${esc(x.cls)}</span>
+        <span class="trk"><i style="width:${(x.votes / max * 100).toFixed(1)}%;background:${col(x.status)}"></i></span>
+        <span class="vv">${x.votes}</span><span class="tg" style="color:${col(x.status)}">${x.status === 'elected' ? '當選' : x.status === 'tie' ? '同票' : ''}</span></div>`).join('')}</div>`;
   }
 
   function render() {
     const v = data.vote;
-    const org = `<span class="org">國立臺灣師範大學附屬高級中學學生議會 · ${esc(data.meeting)}</span>`;
+    $('#meeting').textContent = data.meeting || '';
+    $('#facts').style.display = v ? '' : 'none';
     if (!v) {
-      $('#meta').innerHTML = org;
       $('#title').textContent = '目前沒有進行中的表決';
       $('#corner').innerHTML = '';
       $('#body').innerHTML = tiles(data.members, m => m.present ? 'var(--none)' : 'var(--away)');
-      $('#foot').innerHTML = `<span class="s-sum">深色為已簽到，淺灰為未出席</span><span class="s-sum num">出席 <b>${data.presentCount}</b> ／ 全體 ${data.total}</span>`;
+      $('#foot').innerHTML = `<div class="s-fc note">深色為已簽到，淺灰為未出席</div>
+        <div class="s-fc sum num"><span>出席 <b>${data.presentCount}</b></span><span>全體 ${data.total}</span></div>`;
       return;
     }
-    const L = labelsFor(v.kind), t = v.tallies;
-    $('#meta').innerHTML = org +
-      (v.billId ? `<span class="chip num">${esc(v.billId)}</span>` : '') +
-      `<span class="chip">${esc(v.kind)}</span><span class="chip dark">${v.named ? '記名表決' : '不記名表決'}</span>` +
-      `<span class="chip">${esc(v.rule)}（${esc(v.needText)}）</span>`;
+    const L = labelsFor(v.kind), t = v.tallies, E = v.kind === '選舉案';
     $('#title').textContent = v.title;
     $('#corner').innerHTML = v.status === 'voting'
-      ? `<div class="s-timer"><span>剩餘</span><span class="num" id="sleft">--:--</span></div>`
-      : `<div class="s-result" style="background:${TONE[v.result.tone]}"><span>表決已截止</span><b>${esc(v.result.text)}</b><span>${esc(v.result.note)}</span></div>`;
-    $('#body').innerHTML = v.named
-      ? tiles(v.tiles, x => COLORS[x.s])
-      : `<div class="s-anon"><b>不記名表決</b><span>不顯示個別議員投票，僅公布票數</span></div>`;
-    $('#foot').innerHTML = `
-      <div class="s-tallies">
-        ${keysFor(v.kind).map(k => `<span class="s-t"><i style="background:${COLORS[k]}"></i>${L[k]}<span class="num" style="color:${COLORS[k]}">${t[k]}</span></span>`).join('')}
-        <span class="s-t" style="color:var(--muted)"><i style="background:var(--none)"></i>未投票<span class="num">${t.notVoted}</span></span>
-      </div>
-      <span class="s-sum num">已投 <b>${t.voted}</b> ／ 出席 <b>${t.eligible}</b> ／ 全體 ${v.total}</span>`;
+      ? `<div class="s-end">表決進行中</div>`
+      : `<div class="s-end">表決結束</div>`;
+    const resultCell = v.status === 'voting'
+      ? `<div class="s-fact"><span class="l">剩餘時間</span><span class="r num" id="sleft">--:--</span><span class="s">截止後公布表決結果</span></div>`
+      : `<div class="s-fact"><span class="l">${E ? '選舉結果' : '表決結果'}</span><span class="r" style="color:${TONE[v.result.tone]}">${esc(v.result.text)}</span><span class="s">${esc(v.result.note)}</span></div>`;
+    $('#facts').innerHTML =
+      fact('議案編號', v.billId ? esc(v.billId) : '—') +
+      fact('案別', esc(v.kind)) +
+      fact('表決方式', v.named ? '記名表決' : '不記名表決') +
+      (E ? fact('應選名額', `${v.seats} 名`, '得票最高者當選') : fact('可決門檻', esc(v.rule), esc(v.needText))) +
+      resultCell;
+    const sum = `<div class="s-fc sum num"><span>已投 <b>${t.voted}</b></span><span>出席 <b>${t.eligible}</b></span><span>全體 ${v.total}</span></div>`;
+    if (E) {
+      $('#body').innerHTML = v.status === 'voting'
+        ? `<div class="s-anon"><b>選舉進行中</b><span>得票數將於選舉時間結束後公布</span></div>`
+        : bars(t.ranking || []);
+      $('#foot').innerHTML =
+        `<div class="s-fc"><span class="lb">應選名額</span><span class="num">${v.seats}</span></div>
+         <div class="s-fc"><span class="lb">已投票</span><span class="num">${t.voted}</span></div>
+         <div class="s-fc"><span class="lb">${square('none')}未投票</span><span class="num">${t.notVoted}</span></div>` + sum;
+    } else {
+      $('#body').innerHTML = v.named
+        ? tiles(v.tiles, x => COLORS[x.s])
+        : `<div class="s-anon"><b>不記名表決</b><span>${v.status === 'voting' ? '票數將於表決時間結束後公布' : '不顯示個別議員投票，僅公布票數'}</span></div>`;
+      $('#foot').innerHTML =
+        keysFor(v.kind).map(k => `<div class="s-fc"><span class="lb">${square(k)}${L[k]}</span><span class="num" style="color:${t.hidden ? 'var(--muted)' : COLORS[k]}">${t.hidden ? '—' : t[k]}</span></div>`).join('') +
+        `<div class="s-fc"><span class="lb">${square('none')}未投票</span><span class="num">${t.notVoted}</span></div>` + sum;
+    }
     tick();
   }
 
